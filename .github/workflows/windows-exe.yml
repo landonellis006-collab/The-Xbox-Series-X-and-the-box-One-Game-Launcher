@@ -28,7 +28,13 @@ jobs:
         run: npm ci
 
       - name: Build Windows installer and portable EXE
-        run: npm run desktop:dist -- --x64
+        shell: pwsh
+        run: |
+          npm run desktop:dist -- --x64 2>&1 | Tee-Object -FilePath build.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content build.log -Tail 80 | ForEach-Object { Write-Host "::error title=Windows packaging log::$($_)" }
+            exit $LASTEXITCODE
+          }
 
       - name: Upload Windows packages
         uses: actions/upload-artifact@v4
