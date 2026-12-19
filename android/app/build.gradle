@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'dev.community.xboxlauncher'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'dev.community.xboxlauncher'
+        minSdk 24
+        targetSdk 35
+        versionCode 3
+        versionName '1.0.2'
+    }
+
+    buildTypes {
+        debug {
+            applicationIdSuffix '.debug'
+            versionNameSuffix '-preview'
+        }
+        release {
+            // APK releases are preview builds signed with Android's debug certificate.
+            // Configure a private signing key before distributing upgradeable production releases.
+            signingConfig signingConfigs.debug
+            minifyEnabled false
+        }
+    }
+}
+
+tasks.register('syncWebAssets', Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'styles.css', 'app.js'
+    }
+    into(layout.projectDirectory.dir('src/main/assets/www'))
+}
+
+tasks.named('preBuild').configure {
+    dependsOn tasks.named('syncWebAssets')
+}

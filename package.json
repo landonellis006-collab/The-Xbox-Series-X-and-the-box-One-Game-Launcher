@@ -1,0 +1,48 @@
+{
+  "name": "xbox-home-launcher-concept",
+  "version": "1.0.2",
+  "private": true,
+  "description": "A community-made, responsive Xbox-inspired game launcher UI concept.",
+  "author": "Community-built project",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 0.0.0.0",
+    "check": "node --check app.js && node --check desktop/main.cjs",
+    "android:build": "gradle -p android assembleRelease",
+    "desktop:dev": "electron .",
+    "desktop:dist": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "dev.community.xboxlauncher",
+    "productName": "Xbox Home Concept",
+    "asar": true,
+    "npmRebuild": false,
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "desktop/main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
