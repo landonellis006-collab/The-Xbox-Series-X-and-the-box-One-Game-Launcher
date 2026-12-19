@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b0d">
+  <meta name="description" content="A community-made Xbox-inspired game launcher UI concept.">
+  <title>Xbox Home — Launcher Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="boot-screen" id="bootScreen" aria-label="Startup screen">
+    <div class="boot-center">
+      <div class="xbox-mark" aria-hidden="true"><span></span><span></span></div>
+      <div class="boot-wordmark">XBOX</div>
+      <div class="boot-subtitle">POWER YOUR DREAMS</div>
+      <div class="boot-progress"><i></i></div>
+      <button class="boot-skip" id="bootSkip">Press A / Enter to continue</button>
+    </div>
+    <div class="boot-version">COMMUNITY LAUNCHER CONCEPT <span>•</span> 01.26</div>
+  </div>
+
+  <main class="dashboard" id="dashboard" aria-label="Game launcher" hidden>
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Xbox home"><span class="mini-xbox"><i></i></span><span>XBOX</span></a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home">Home</button>
+        <button class="nav-item" data-view="games">My games</button>
+        <button class="nav-item" data-view="cloud">Cloud gaming</button>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="searchToggle" aria-label="Search games" title="Search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4.2 4.2"></path></svg></button>
+        <button class="profile-button" id="profileButton"><span class="avatar">G</span><span class="profile-name">Guest</span><span class="chevron">⌄</span></button>
+      </div>
+    </header>
+
+    <section class="welcome" id="homeView">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT ADVENTURE STARTS HERE</p>
+        <h1>PLAY<br><em>WITHOUT</em><br>LIMITS.</h1>
+        <p class="hero-description">Your games, all in one place. Pick a world and jump right in.</p>
+        <button class="primary-button" id="heroPlay"><span class="button-play">▶</span> EXPLORE LIBRARY <span class="button-arrow">↗</span></button>
+      </div>
+      <div class="hero-art" role="img" aria-label="Abstract neon green gaming landscape">
+        <div class="hero-glow"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-shape shape-back"></div><div class="hero-shape shape-front"></div>
+        <div class="hero-console"><div class="console-ring"></div><div class="console-port"></div></div>
+        <div class="hero-label"><span>READY WHEN YOU ARE</span><b>GAMING<br>STARTS NOW.</b></div>
+        <div class="hero-chip">01 <i>—</i> 17</div>
+      </div>
+    </section>
+
+    <section class="library-section" id="librarySection">
+      <div class="section-heading">
+        <div><p class="eyebrow muted">YOUR COLLECTION</p><h2 id="sectionTitle">Jump back in</h2></div>
+        <div class="library-controls">
+          <label class="search-box" id="searchBox"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.4"></circle><path d="m16 16 4.2 4.2"></path></svg><input id="gameSearch" type="search" placeholder="Find a game…" aria-label="Search games"><kbd>⌘ K</kbd></label>
+          <button class="view-all" id="viewAll">VIEW ALL <span>↗</span></button>
+        </div>
+      </div>
+      <div class="filter-row" id="filterRow">
+        <button class="filter-chip selected" data-filter="all">All games <span>17</span></button>
+        <button class="filter-chip" data-filter="favorites">Favorites <span>♡</span></button>
+        <span class="filter-spacer"></span><span class="sort-label">SORT BY <b>Recently played⌄</b></span>
+      </div>
+      <div class="game-grid" id="gameGrid" aria-live="polite"></div>
+      <div class="empty-state" id="emptyState" hidden><span>⌕</span><b>No games found</b><p>Try another title or clear your search.</p></div>
+    </section>
+
+    <section class="cloud-banner" id="cloudBanner">
+      <div class="cloud-icon">☁</div><div><p class="eyebrow">TAKE YOUR GAMES FURTHER</p><h3>Discover Xbox Cloud Gaming</h3><p>Explore supported games on the official Xbox service. Availability and membership requirements vary.</p></div>
+      <a class="cloud-link" href="https://www.xbox.com/play" target="_blank" rel="noopener noreferrer">VISIT XBOX.COM/PLAY <span>↗</span></a>
+    </section>
+    <footer><span>COMMUNITY-MADE LAUNCHER CONCEPT <i>•</i> NOT AN OFFICIAL XBOX PRODUCT</span><span>Designed for the love of games <b>✦</b></span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="game-dialog" id="gameDialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close">×</button>
+    <div class="dialog-art" id="dialogArt"><span id="dialogIcon"></span></div>
+    <div class="dialog-body"><p class="eyebrow" id="dialogCategory"></p><h2 id="dialogTitle"></h2><p class="dialog-description" id="dialogDescription"></p><div class="dialog-tags" id="dialogTags"></div><button class="primary-button dialog-play" id="dialogPlay"><span class="button-play">▶</span> LAUNCH GAME <span class="button-arrow">↗</span></button><p class="dialog-note">This concept launcher does not install or stream games. Use the official store or service to play.</p></div>
+  </dialog>
+  <dialog class="profile-dialog" id="profileDialog">
+    <button class="dialog-close" id="profileClose" aria-label="Close">×</button><div class="profile-avatar-large">G</div><p class="eyebrow muted">LOCAL DEMO PROFILE</p><h2>Welcome, Player</h2><p>This launcher preview does not collect credentials. Microsoft sign-in is not available here.</p><button class="secondary-button" id="profileDone">GOT IT</button>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>

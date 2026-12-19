@@ -1,0 +1,11 @@
+{
+  "name": "xbox-home-launcher-concept",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A community-made, responsive Xbox-inspired game launcher UI concept.",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 0.0.0.0",
+    "check": "node --check app.js",
+    "android:build": "gradle -p android assembleRelease"
+  }
+}
