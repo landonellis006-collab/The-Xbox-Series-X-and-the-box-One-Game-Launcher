@@ -1,6 +1,6 @@
 {
   "name": "xbox-home-launcher-concept",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "A community-made, responsive Xbox-inspired game launcher UI concept.",
   "author": "Community-built project",
@@ -35,8 +35,7 @@
       "target": [
         "nsis",
         "portable"
-      ],
-      "artifactName": "${productName}-${version}-${arch}.${ext}"
+      ]
     },
     "nsis": {
       "oneClick": true,
