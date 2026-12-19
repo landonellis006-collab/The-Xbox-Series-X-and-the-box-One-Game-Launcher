@@ -3,6 +3,7 @@
   "version": "1.0.1",
   "private": true,
   "description": "A community-made, responsive Xbox-inspired game launcher UI concept.",
+  "author": "Community-built project",
   "main": "desktop/main.cjs",
   "scripts": {
     "start": "python3 -m http.server 4173 --bind 0.0.0.0",
@@ -19,6 +20,7 @@
     "appId": "dev.community.xboxlauncher",
     "productName": "Xbox Home Concept",
     "asar": true,
+    "npmRebuild": false,
     "files": [
       "index.html",
       "styles.css",
